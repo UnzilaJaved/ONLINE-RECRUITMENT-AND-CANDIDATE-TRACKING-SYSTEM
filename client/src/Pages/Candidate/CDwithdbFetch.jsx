@@ -10,7 +10,7 @@ function CandidateDashboard() {
   const handleLogout = () => {
     localStorage.removeItem("user");
     localStorage.removeItem("role");
-    navigate("/candidate-login");
+    navigate("/candidate-login", { replace: true });
   };
 
   useEffect(() => {

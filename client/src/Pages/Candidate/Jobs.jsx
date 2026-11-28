@@ -11,7 +11,7 @@ function Jobs() {
   const handleLogout = () => {
     localStorage.removeItem("user");
     localStorage.removeItem("role");
-    navigate("/candidate-login");
+    navigate("/candidate-login", { replace: true });
   };
 
   // Fetch jobs from backend

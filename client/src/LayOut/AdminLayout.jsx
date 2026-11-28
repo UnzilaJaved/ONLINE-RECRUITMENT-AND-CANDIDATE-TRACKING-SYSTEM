@@ -1,6 +1,8 @@
-import { Link, Outlet } from "react-router-dom";
+import { Link, Outlet, useNavigate } from "react-router-dom";
 
 function AdminLayout() {
+  const navigate = useNavigate();
+
   return (
     <div style={styles.page}>
       <aside style={styles.sidebar}>
@@ -25,7 +27,18 @@ function AdminLayout() {
             <Link to="/admin/signup" style={styles.navItem}>Admin Registration</Link>
           </div>
 
-          <Link to="/admin-login" style={styles.logout}>Logout</Link>
+          <button
+            type="button"
+            style={styles.logout}
+            onClick={(e) => {
+              e.preventDefault();
+              localStorage.removeItem("user");
+              localStorage.removeItem("role");
+              navigate("/admin-login", { replace: true });
+            }}
+          >
+            Logout
+          </button>
         </div>
       </aside>
 
@@ -131,6 +144,8 @@ const styles = {
     fontWeight: "700",
     display: "block",
     textAlign: "center",
+    border: "none",
+    cursor: "pointer",
   },
 };
 

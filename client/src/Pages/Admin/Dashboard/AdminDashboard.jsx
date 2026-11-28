@@ -42,7 +42,7 @@ function AdminDashboard() {
   const handleLogout = () => {
     localStorage.removeItem("user");
     localStorage.removeItem("role");
-    navigate("/admin-login");
+    navigate("/admin-login", { replace: true });
   };
 
   // ── Derived values ───────────────────────────────────────────────────────
